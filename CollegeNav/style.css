@@ -1,0 +1,29 @@
+/* Shared appearance. Each HTML page defines its own layout. */
+body { margin: 0; font: 16px/1.55 Arial, sans-serif; color: #153e34; background: #faf9f3; }
+header { background: white; border-bottom: 1px solid #dce4dc; }
+.navbar { padding: 20px 5%; row-gap: 16px; }
+a { color: inherit; text-decoration: none; }
+.brand { font: bold 21px Georgia, serif; white-space: nowrap; }
+svg { vertical-align: middle; margin-right: 5px; }
+.links a { padding: 6px 0; border-bottom: 2px solid transparent; }
+.links a:hover, .links a:focus-visible { color: #a04418; border-color: currentColor; }
+.actions { text-align: right; }
+button { background: #154d40; color: white; padding: 11px 23px; border: none; border-radius: 24px; font: inherit; cursor: pointer; }
+button:hover { background: #28745e; }
+main { width: 90%; max-width: 1100px; margin: 36px auto; }
+.hero { background: #154d40; color: white; padding: 6%; border-radius: 18px; }
+small { letter-spacing: 2px; color: #ffe7a3; }
+h1 { font: normal clamp(40px, 7vw, 90px) Georgia, serif; margin: 20px 0 30px; }
+.hero a { text-decoration: underline; text-underline-offset: 6px; }
+section { padding: 26px 2%; border-bottom: 1px solid #ccd7cd; }
+section:target { background: #fff0c8; }
+h2 { font: normal 30px Georgia, serif; margin: 0; }
+p { margin: 10px 0; }
+#login { padding: 28px; border: none; border-radius: 16px; color: inherit; max-width: 75vw; }
+#login::backdrop { background: #10251e80; }
+@media (max-width: 480px) {
+  .brand { font-size: 17px; }
+  button { padding: 8px 14px; }
+  .links { font-size: 14px; }
+  small { font-size: 10px; letter-spacing: 1px; }
+}
