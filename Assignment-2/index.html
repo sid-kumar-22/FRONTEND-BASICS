@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorting algorithms</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Sorting algorithms</h1>
+    <div class="cards">
+      <article class="card">
+        <img src="images/bubble.png" alt="Two adjacent bars highlighted for comparison." width="720" height="360">
+        <div class="content">
+          <h2>Bubble sort</h2>
+          <p>Compare neighbouring values and swap them when they are out of order.</p>
+          <button type="button" aria-expanded="false" aria-controls="bubble">Read More<span class="sr-only"> about bubble sort</span></button>
+          <p id="bubble" hidden>After each full pass, the largest value still being sorted reaches its final position. Repeat until a pass makes no swaps.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/selection.png" alt="The smallest bar highlighted in a group of unsorted bars." width="720" height="360">
+        <div class="content">
+          <h2>Selection sort</h2>
+          <p>Find the smallest remaining value and move it to the front of the unsorted group.</p>
+          <button type="button" aria-expanded="false" aria-controls="selection">Read More<span class="sr-only"> about selection sort</span></button>
+          <p id="selection" hidden>The sorted group grows by one value each pass. For example, in [4, 2, 3], selecting 2 and swapping it with 4 gives [2, 4, 3].</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/insertion.png" alt="Three sorted bars followed by a highlighted bar ready for insertion." width="720" height="360">
+        <div class="content">
+          <h2>Insertion sort</h2>
+          <p>Build a sorted group by inserting each new value where it belongs.</p>
+          <button type="button" aria-expanded="false" aria-controls="insertion">Read More<span class="sr-only"> about insertion sort</span></button>
+          <p id="insertion" hidden>To insert 3 into [2, 5, 7], shift 7 and 5 one place to the right. The resulting group is [2, 3, 5, 7].</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script>
+    for (const button of document.querySelectorAll('button[aria-controls]')) {
+      button.addEventListener('click', () => {
+        const details = document.getElementById(button.getAttribute('aria-controls'));
+        details.hidden = !details.hidden;
+        button.setAttribute('aria-expanded', String(!details.hidden));
+        button.firstChild.textContent = details.hidden ? 'Read More' : 'Read Less';
+      });
+    }
+  </script>
+</body>
+</html>
